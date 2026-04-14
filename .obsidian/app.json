@@ -1,0 +1,10 @@
+{
+  "alwaysUpdateLinks": true,
+  "newFileLocation": "root",
+  "newFileFolderPath": "",
+  "attachmentFolderPath": "attachments",
+  "showUnsupportedFiles": true,
+  "promptDelete": false,
+  "showLineNumber": true,
+  "readableLineLength": false
+}

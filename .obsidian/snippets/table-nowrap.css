@@ -1,0 +1,110 @@
+/* Markdownテーブルのセル内のテキストの自動改行を抑制 */
+.markdown-source-view.mod-cm6 .cm-table-widget table td,
+.markdown-source-view.mod-cm6 .cm-table-widget table th,
+.markdown-preview-view table td,
+.markdown-preview-view table th {
+  /* white-space: nowrap; */ /* ← コメントアウト */
+  white-space: normal; /* ← 明示的にデフォルト(normal)を指定しても良い */
+  vertical-align: top; /* セル内の垂直方向の配置を上に揃える */
+}
+
+/* 必要であれば、セルのパディングを調整して高さを抑える */
+/*
+.markdown-source-view.mod-cm6 .cm-table-widget table td,
+.markdown-source-view.mod-cm6 .cm-table-widget table th,
+.markdown-preview-view table td,
+.markdown-preview-view table th {
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+*/
+
+/* テーブル全体の幅がビューを超えないようにし、横スクロールを可能にする */
+/* これはテーブルを含む親要素に適用する必要がある場合があり、テーマによって調整が必要 */
+/*
+.markdown-preview-view .table-wrapper,
+.markdown-preview-view div:has(> table) {
+  overflow-x: auto;
+}
+*/
+
+/* WBSテーブルの特定の列の最小幅を指定 (閲覧モード) */
+.markdown-preview-view table th:nth-child(1),
+.markdown-preview-view table td:nth-child(1) { /* ID列 */
+  min-width: 30px;
+}
+.markdown-preview-view table th:nth-child(2),
+.markdown-preview-view table td:nth-child(2) { /* タスク内容列 */
+  min-width: 200px;
+  /* width: 40%; */ /* 内容に応じて広がるようにwidth指定は一旦コメントアウト */
+}
+.markdown-preview-view table th:nth-child(3),
+.markdown-preview-view table td:nth-child(3) { /* 担当者列 */
+  min-width: 70px;
+}
+.markdown-preview-view table th:nth-child(4),
+.markdown-preview-view table td:nth-child(4) { /* 開始日列 */
+  min-width: 80px;
+}
+.markdown-preview-view table th:nth-child(5),
+.markdown-preview-view table td:nth-child(5) { /* 完了予定日列 */
+  min-width: 80px;
+}
+.markdown-preview-view table th:nth-child(6),
+.markdown-preview-view table td:nth-child(6) { /* 状態列 */
+  min-width: 70px;
+}
+.markdown-preview-view table th:nth-child(7),
+.markdown-preview-view table td:nth-child(7) { /* 備考/リンク列 */
+  min-width: 150px;
+}
+
+/* テーブル全体のレイアウトアルゴリズムの指定 */
+.markdown-preview-view table {
+  table-layout: auto; /* auto に変更 */
+  width: 100%;
+}
+
+/* テーブルを囲む要素で横スクロールを可能にする */
+/* div:has(> .markdown-preview-view table) が機能しない場合があるため、より一般的なセレクタに変更 */
+.markdown-preview-view .table-wrapper, /* テーマがこのクラスを使っていれば */
+.markdown-preview-view div > table { /* テーブルの直接の親div */
+  /* overflow-x: auto !important; */ /* まずはコメントアウトして様子見 */
+}
+
+/* ライブプレビュー用のスタイル (より限定的で調整が必要) */
+.markdown-source-view.mod-cm6 .cm-table-widget table {
+    table-layout: auto; /* auto に変更 */
+    width: 100%;
+}
+
+/* WBSテーブルの特定の列の最小幅を指定 (ライブプレビューモード) */
+.markdown-source-view.mod-cm6 .cm-table-widget th:nth-child(1),
+.markdown-source-view.mod-cm6 .cm-table-widget td:nth-child(1) { /* ID列 */
+    min-width: 30px;
+}
+.markdown-source-view.mod-cm6 .cm-table-widget th:nth-child(2),
+.markdown-source-view.mod-cm6 .cm-table-widget td:nth-child(2) { /* タスク内容列 */
+    min-width: 200px;
+    /* width: 40%; */
+}
+.markdown-source-view.mod-cm6 .cm-table-widget th:nth-child(3),
+.markdown-source-view.mod-cm6 .cm-table-widget td:nth-child(3) { /* 担当者列 */
+  min-width: 70px;
+}
+.markdown-source-view.mod-cm6 .cm-table-widget th:nth-child(4),
+.markdown-source-view.mod-cm6 .cm-table-widget td:nth-child(4) { /* 開始日列 */
+  min-width: 80px;
+}
+.markdown-source-view.mod-cm6 .cm-table-widget th:nth-child(5),
+.markdown-source-view.mod-cm6 .cm-table-widget td:nth-child(5) { /* 完了予定日列 */
+  min-width: 80px;
+}
+.markdown-source-view.mod-cm6 .cm-table-widget th:nth-child(6),
+.markdown-source-view.mod-cm6 .cm-table-widget td:nth-child(6) { /* 状態列 */
+  min-width: 70px;
+}
+.markdown-source-view.mod-cm6 .cm-table-widget th:nth-child(7),
+.markdown-source-view.mod-cm6 .cm-table-widget td:nth-child(7) { /* 備考/リンク列 */
+  min-width: 100px;
+}

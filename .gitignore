@@ -1,0 +1,13 @@
+.obsidian/workspace.json
+.obsidian/workspace
+.obsidian/workspace.json.previous
+.obsidian/workspaces.json
+.obsidian/cache/
+.trash/
+.history/
+.venv/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+graph-based-deep-learning-literature/

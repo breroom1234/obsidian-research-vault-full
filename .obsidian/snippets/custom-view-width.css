@@ -1,0 +1,18 @@
+/* メインコンテンツエリアの幅を広げ、中央配置を維持する試み */
+.markdown-preview-view .markdown-preview-sizer,
+.markdown-source-view.mod-cm6 .cm-sizer {
+    /* まず、既存のwidth/max-width以外のmarginやdisplay関連の指定を一旦クリアするイメージ */
+    display: block !important; /* ブロック要素であることを明示 */
+    max-width: 1200px !important; /* 希望する幅 */
+    margin-left: auto !important;
+    margin-right: auto !important;
+    float: none !important; /* floatによる回り込みを解除 */
+    position: relative !important; /* positionの初期化に近い形 */
+    left: auto !important;
+    right: auto !important;
+}
+
+/* もし上記で中央揃えにならない場合、より親の要素（例: .workspace-leaf-content）
+   に対して text-align: center; をかけ、
+   対象要素に display: inline-block; を適用するなども考えられますが、
+   影響範囲が大きすぎることがあります。 */

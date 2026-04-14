@@ -1,0 +1,6 @@
+{
+  "format": "YYYY/YYYY-MM_MonthlyReview",
+  "folder": "Daily_Notes",
+  "template": "Templates/Monthly_Note_Template",
+  "autorun": false
+}
